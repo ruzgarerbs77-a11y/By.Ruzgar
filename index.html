@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="landing" lang="tr">
+<html lang="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -9,11 +9,8 @@
     <title>By. Ruzgar | PS4 Host</title>
     <style>
       * { box-sizing: border-box; }
-
       html, body {
-        min-height: 100%;
-        margin: 0;
-        padding: 0;
+        min-height: 100%; margin: 0; padding: 0;
         background-color: #060608;
         background-image:
           radial-gradient(circle at 50% 18%, rgba(193, 18, 31, 0.30), transparent 58%),
@@ -25,155 +22,67 @@
         background-attachment: fixed;
         color: #f5f5f7;
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-        overflow-x: hidden;
       }
-
       body::before {
-        content: "";
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        height: 3px;
+        content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px;
         background: linear-gradient(90deg, #780000, #c1121f, #e5c07b, #c1121f, #780000);
-        z-index: 50;
-        pointer-events: none;
+        z-index: 50; pointer-events: none;
       }
-
       #brand {
-        position: relative;
-        z-index: 10;
-        text-align: center;
-        padding: 20px 12px 4px;
-        font-size: 27px;
-        font-weight: 900;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: #fff;
-        text-shadow:
-          0 0 10px rgba(193, 18, 31, 0.95),
-          0 0 24px rgba(229, 192, 123, 0.45),
-          0 2px 4px #000;
+        text-align: center; padding: 20px 12px 4px;
+        font-size: 27px; font-weight: 900; letter-spacing: 3px;
+        text-transform: uppercase; color: #fff;
+        text-shadow: 0 0 10px rgba(193,18,31,0.95), 0 0 24px rgba(229,192,123,0.45), 0 2px 4px #000;
       }
-      #brand b { color: #fff; font-weight: 900; }
+      #brand b { color: #fff; }
       #brand::after {
         content: "PS4 EXPLOIT HOST";
-        display: block;
-        margin-top: 5px;
-        font-size: 11px;
-        letter-spacing: 4px;
-        font-weight: 700;
-        color: #e5c07b;
-        opacity: 0.9;
+        display: block; margin-top: 5px; font-size: 11px;
+        letter-spacing: 4px; font-weight: 700; color: #e5c07b; opacity: 0.9;
       }
-
-      .shell {
-        position: relative;
-        z-index: 5;
-        max-width: 420px;
-        margin: 0 auto;
-        padding: 14px 14px 20px;
-      }
-
+      .shell { max-width: 420px; margin: 0 auto; padding: 14px 14px 20px; }
       .panel {
-        background: rgba(10, 10, 14, 0.84);
-        border: 1px solid rgba(229, 192, 123, 0.30);
-        border-radius: 18px;
-        padding: 18px;
-        box-shadow:
-          0 14px 40px rgba(0, 0, 0, 0.85),
-          0 0 24px rgba(193, 18, 31, 0.25);
+        background: rgba(10,10,14,0.84);
+        border: 1px solid rgba(229,192,123,0.30);
+        border-radius: 18px; padding: 18px;
+        box-shadow: 0 14px 40px rgba(0,0,0,0.85), 0 0 24px rgba(193,18,31,0.25);
       }
-
       .lede {
-        color: #e5c07b;
-        text-align: center;
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 1.8px;
-        text-transform: uppercase;
-        margin: 0 0 14px;
+        color: #e5c07b; text-align: center; font-size: 13px;
+        font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; margin: 0 0 14px;
       }
-
-      .pick {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
+      .pick { display: flex; flex-direction: column; gap: 10px; }
       .opt {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 12px;
-        padding: 12px 14px;
-        color: #f5f5f7;
-        font-size: 16px;
-        font-weight: 700;
-        cursor: pointer;
+        display: flex; align-items: center; gap: 12px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 12px; padding: 12px 14px;
+        color: #f5f5f7; font-size: 16px; font-weight: 700; cursor: pointer;
       }
-      .opt input {
-        width: 18px;
-        height: 18px;
-        accent-color: #c1121f;
-      }
-      .opt-auto {
-        border-style: dashed;
-      }
-
+      .opt input { width: 18px; height: 18px; accent-color: #c1121f; }
+      .opt-auto { border-style: dashed; }
       .btn {
-        width: 100%;
-        padding: 14px;
-        margin-top: 4px;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: 12px;
+        width: 100%; padding: 14px; margin-top: 4px;
+        border: 1px solid rgba(255,255,255,0.25); border-radius: 12px;
         background: linear-gradient(135deg, #6b0000 0%, #c1121f 55%, #780000 100%);
-        color: #fff;
-        font-size: 18px;
-        font-weight: 900;
-        letter-spacing: 2.5px;
-        text-transform: uppercase;
-        box-shadow: 0 0 18px rgba(193, 18, 31, 0.7);
-        cursor: pointer;
+        color: #fff; font-size: 18px; font-weight: 900;
+        letter-spacing: 2.5px; text-transform: uppercase;
+        box-shadow: 0 0 18px rgba(193,18,31,0.7); cursor: pointer;
       }
-      .btn:active {
-        transform: scale(0.985);
-      }
-
       .music-btn {
-        width: 100%;
-        padding: 11px;
-        margin-top: 4px;
-        border: 1px solid rgba(229, 192, 123, 0.5);
-        border-radius: 12px;
-        background: rgba(229, 192, 123, 0.14);
-        color: #e5c07b;
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        cursor: pointer;
+        width: 100%; padding: 11px; margin-top: 4px;
+        border: 1px solid rgba(229,192,123,0.5); border-radius: 12px;
+        background: rgba(229,192,123,0.14); color: #e5c07b;
+        font-size: 14px; font-weight: 800; cursor: pointer;
       }
-
       .count {
-        color: #e5c07b;
-        text-align: center;
-        font-size: 13px;
-        font-weight: 700;
-        min-height: 18px;
-        margin: 6px 0 0;
-        text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+        color: #e5c07b; text-align: center; font-size: 13px;
+        font-weight: 700; min-height: 18px; margin: 6px 0 0;
       }
-
       .byline {
-        position: relative;
-        z-index: 5;
-        text-align: center;
-        margin: 6px 0 26px;
-        color: #e5c07b;
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        text-shadow: 0 0 10px rgba(193, 18, 31, 0.85);
+        text-align: center; margin: 6px 0 26px; color: #e5c07b;
+        font-size: 14px; font-weight: 800; letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(193,18,31,0.85);
       }
     </style>
   </head>
@@ -183,26 +92,21 @@
     <div class="shell">
       <main class="panel">
         <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
-
         <form class="pick" id="pick">
           <label class="opt">
             <input type="radio" name="payload" value="hen" />
             <span>ps4-hen</span>
           </label>
-
           <label class="opt">
             <input type="radio" name="payload" value="goldhen" checked />
             <span>GoldHEN</span>
           </label>
-
           <label class="opt opt-auto">
             <input type="checkbox" id="auto" checked />
             <span>autostart</span>
           </label>
-
           <button class="btn" type="submit">start</button>
           <button class="music-btn" type="button" id="musicToggle">MÜZİK: AÇ / KAPAT</button>
-
           <p class="count" id="musicStatus">Müzik bekleniyor...</p>
           <p class="count" id="count"></p>
           <p class="count" id="cache" aria-live="polite"></p>
@@ -211,71 +115,38 @@
     </div>
 
     <p class="byline">By. Ruzgar</p>
-
-    <!-- Arka plan müziği -->
     <audio id="bgMusic" src="ceza.mp3" loop preload="auto"></audio>
-
-    <!-- Kırma motoru (orijinal) -->
     <script src="launch.js"></script>
-
     <script>
       (function () {
-        /* Eski service worker / önbellek kalıntısı varsa temizle */
-        try {
-          if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function (regs) {
-              regs.forEach(function (r) { r.unregister(); });
-            });
-          }
-        } catch (e) {}
-
-        /* Müzik kontrolü */
         var audio = document.getElementById("bgMusic");
         var btn = document.getElementById("musicToggle");
         var status = document.getElementById("musicStatus");
-
         function updateStatus() {
           if (!audio) return;
-          status.textContent = audio.paused
-            ? "Müzik: Kapalı (Açmak için dokun)"
-            : "Müzik: Çalıyor 🎵";
+          status.textContent = audio.paused ? "Müzik: Kapalı (Açmak için dokun)" : "Müzik: Çalıyor 🎵";
         }
-
         function playMusic() {
           if (!audio) return;
           audio.volume = 0.65;
           var p = audio.play();
-          if (p && p.catch) {
-            p.catch(function () {
-              status.textContent = "Tarayıcı sesi engelledi, butona dokun";
-            });
-          }
+          if (p && p.catch) p.catch(function () {
+            status.textContent = "Tarayıcı sesi engelledi, butona dokun";
+          });
           setTimeout(updateStatus, 250);
         }
-
         function toggleMusic() {
           if (!audio) return;
-          if (audio.paused) playMusic();
-          else {
-            audio.pause();
-            updateStatus();
-          }
+          if (audio.paused) playMusic(); else { audio.pause(); updateStatus(); }
         }
-
         if (btn) btn.addEventListener("click", toggleMusic);
-
-        ["touchstart", "click", "keydown"].forEach(function (evt) {
-          document.addEventListener(evt, playMusic, { passive: true });
+        ["touchstart","click","keydown"].forEach(function (e) {
+          document.addEventListener(e, playMusic, { passive: true });
         });
-
         if (audio) {
           audio.addEventListener("playing", updateStatus);
           audio.addEventListener("pause", updateStatus);
-          audio.addEventListener("error", function () {
-            status.textContent = "ceza.mp3 yüklenemedi (dosya/format)";
-          });
         }
-
         playMusic();
         updateStatus();
       })();
