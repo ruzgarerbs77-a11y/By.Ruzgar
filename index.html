@@ -6,16 +6,16 @@
     <title>By. Ruzgar | PS4 Host</title>
     <link rel="stylesheet" href="style.css" />
     <style>
-      /* RGB Animasyonlu Arka Plan */
+      /* ---------- RGB ARKA PLAN + ANİMASYON ---------- */
       html, body {
-        min-height: 100%;
-        margin: 0;
-        background: linear-gradient(-45deg, #ff006e, #8338ec, #3a86ff, #00f5d4, #ffbe0b);
-        background-size: 400% 400%;
-        animation: rgbBG 12s ease infinite;
-        color: #fff;
-        font-family: system-ui, -apple-system, sans-serif;
-        overflow-x: hidden;
+        min-height: 100% !important;
+        margin: 0 !important;
+        background: linear-gradient(-45deg, #ff006e, #8338ec, #3a86ff, #00f5d4, #ffbe0b) !important;
+        background-size: 400% 400% !important;
+        animation: rgbBG 10s ease infinite !important;
+        color: #fff !important;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+        overflow-x: hidden !important;
       }
 
       @keyframes rgbBG {
@@ -24,59 +24,63 @@
         100% { background-position: 0% 50%; }
       }
 
-      /* Arka planda süzülen ışık efektleri */
-      body::before, body::after {
+      /* Arka planda dönen ışık küreleri */
+      body::before,
+      body::after {
         content: "";
         position: fixed;
         width: 260px;
         height: 260px;
         border-radius: 50%;
-        filter: blur(70px);
+        filter: blur(65px);
         opacity: 0.55;
         z-index: 0;
         pointer-events: none;
       }
-
       body::before {
         background: #00f5d4;
-        top: -60px;
-        left: -60px;
-        animation: floatGlow1 7s ease-in-out infinite alternate;
+        top: -70px;
+        left: -70px;
+        animation: orb1 7s ease-in-out infinite alternate;
       }
-
       body::after {
         background: #ff006e;
-        bottom: -60px;
-        right: -60px;
-        animation: floatGlow2 9s ease-in-out infinite alternate;
+        bottom: -70px;
+        right: -70px;
+        animation: orb2 9s ease-in-out infinite alternate;
       }
 
-      @keyframes floatGlow1 {
+      @keyframes orb1 {
         0% { transform: translate(0, 0) scale(1); }
-        100% { transform: translate(80px, 60px) scale(1.3); }
+        100% { transform: translate(90px, 70px) scale(1.3); }
       }
-
-      @keyframes floatGlow2 {
+      @keyframes orb2 {
         0% { transform: translate(0, 0) scale(1); }
-        100% { transform: translate(-80px, -60px) scale(1.25); }
+        100% { transform: translate(-90px, -70px) scale(1.25); }
       }
 
-      /* Üst Başlık: By. Ruzgar */
+      /* ---------- ÜST BAŞLIK: By. Ruzgar ---------- */
       #brand {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-        padding: 18px 10px 8px;
-        font-size: 26px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        background: linear-gradient(90deg, #00f5d4, #ff006e, #ffbe0b, #3a86ff, #00f5d4);
-        background-size: 300% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: textRGB 6s linear infinite;
-        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.45));
+        position: relative !important;
+        z-index: 5 !important;
+        text-align: center !important;
+        padding: 18px 10px 6px !important;
+        font-size: 28px !important;
+        font-weight: 900 !important;
+        letter-spacing: 2px !important;
+        text-transform: uppercase !important;
+        background: linear-gradient(90deg, #00f5d4, #ff006e, #ffbe0b, #3a86ff, #00f5d4) !important;
+        background-size: 300% 100% !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+        animation: textRGB 5s linear infinite !important;
+        filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)) !important;
+      }
+      #brand b {
+        color: inherit !important;
+        font-weight: 900 !important;
       }
 
       @keyframes textRGB {
@@ -84,21 +88,26 @@
         100% { background-position: 300% 50%; }
       }
 
+      /* ---------- ORTA ALAN ---------- */
       .shell {
-        position: relative;
-        z-index: 2;
+        position: relative !important;
+        z-index: 5 !important;
+        padding: 0 14px 20px !important;
       }
 
-      /* Kedi / Kendi Fotoğrafın */
+      /* Fotoğraf (meme.png) */
       .meme {
-        display: block;
-        margin: 10px auto 18px;
-        max-width: 210px;
-        border-radius: 22px;
-        border: 2px solid rgba(255, 255, 255, 0.55);
-        box-shadow: 0 0 20px #00f5d4, 0 0 40px #ff006e;
-        animation: floatPic 3.5s ease-in-out infinite;
-        object-fit: cover;
+        display: block !important;
+        margin: 12px auto 20px !important;
+        max-width: 200px !important;
+        width: 55% !important;
+        height: auto !important;
+        border-radius: 22px !important;
+        border: 2px solid rgba(255,255,255,0.65) !important;
+        box-shadow: 0 0 20px #00f5d4, 0 0 40px #ff006e !important;
+        animation: floatPic 3.5s ease-in-out infinite !important;
+        object-fit: cover !important;
+        background: rgba(0,0,0,0.3) !important;
       }
 
       @keyframes floatPic {
@@ -108,37 +117,62 @@
 
       /* Seçim Paneli */
       .panel {
-        background: rgba(10, 12, 24, 0.68);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 18px;
-        padding: 18px;
-        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        background: rgba(12, 14, 28, 0.78) !important;
+        border: 1px solid rgba(255,255,255,0.25) !important;
+        border-radius: 20px !important;
+        padding: 18px !important;
+        box-shadow: 0 0 30px rgba(0,0,0,0.6), 0 0 20px rgba(0,245,212,0.25) !important;
       }
 
       .lede {
-        color: #ffffff;
-        text-align: center;
-        font-weight: 600;
+        color: #fff !important;
+        text-align: center !important;
+        font-weight: 700 !important;
+        opacity: 0.95 !important;
+        text-shadow: 0 0 8px #3a86ff !important;
+      }
+
+      .pick {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
       }
 
       .opt {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 12px;
-        color: #fff;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        background: rgba(255,255,255,0.10) !important;
+        border: 1px solid rgba(255,255,255,0.22) !important;
+        border-radius: 14px !important;
+        padding: 12px 14px !important;
+        color: #fff !important;
+        font-size: 17px !important;
+        cursor: pointer !important;
+      }
+
+      .opt input {
+        width: 18px !important;
+        height: 18px !important;
+        accent-color: #00f5d4 !important;
       }
 
       .btn {
-        background: linear-gradient(90deg, #00f5d4, #3a86ff, #ff006e);
-        background-size: 200% 100%;
-        color: #fff;
-        font-weight: bold;
-        border: none;
-        border-radius: 12px;
-        box-shadow: 0 0 18px rgba(0, 245, 212, 0.6);
-        animation: btnRGB 4s ease infinite;
+        width: 100% !important;
+        padding: 14px !important;
+        margin-top: 6px !important;
+        border: none !important;
+        border-radius: 14px !important;
+        background: linear-gradient(90deg, #00f5d4, #3a86ff, #ff006e) !important;
+        background-size: 200% 100% !important;
+        color: #fff !important;
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.5px !important;
+        text-transform: uppercase !important;
+        box-shadow: 0 0 18px rgba(0,245,212,0.7), 0 0 28px rgba(255,0,110,0.5) !important;
+        animation: btnRGB 4s ease infinite !important;
+        cursor: pointer !important;
       }
 
       @keyframes btnRGB {
@@ -147,20 +181,24 @@
       }
 
       .count {
-        color: #00f5d4;
-        text-align: center;
+        color: #00f5d4 !important;
+        text-align: center !important;
+        font-weight: 700 !important;
+        min-height: 20px !important;
+        margin: 6px 0 0 !important;
       }
 
-      /* Alt İmza */
+      /* ---------- ALT İMZA ---------- */
       .byline {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-        margin-top: 18px;
-        color: #fff;
-        font-weight: bold;
-        letter-spacing: 1.5px;
-        text-shadow: 0 0 10px #ff006e, 0 0 20px #00f5d4;
+        position: relative !important;
+        z-index: 5 !important;
+        text-align: center !important;
+        margin: 18px 0 24px !important;
+        color: #fff !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.5px !important;
+        text-shadow: 0 0 10px #ff006e, 0 0 18px #00f5d4 !important;
       }
     </style>
   </head>
