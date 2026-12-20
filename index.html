@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="tr">
+<html class="landing" lang="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <title>By. Ruzgar | PS4 Host & Store</title>
+    <title>By. Ruzgar | PS4 Host</title>
     <style>
       * { box-sizing: border-box; }
 
@@ -16,12 +16,13 @@
         padding: 0;
         background-color: #060608;
         background-image:
-          radial-gradient(circle at 50% 18%, rgba(193, 18, 31, 0.28), transparent 58%),
-          linear-gradient(180deg, rgba(6, 6, 10, 0.62) 0%, rgba(5, 5, 8, 0.88) 62%, rgba(3, 3, 5, 0.98) 100%),
+          radial-gradient(circle at 50% 18%, rgba(193, 18, 31, 0.30), transparent 58%),
+          linear-gradient(180deg, rgba(6, 6, 10, 0.58) 0%, rgba(5, 5, 8, 0.85) 62%, rgba(3, 3, 5, 0.97) 100%),
           url("IMG_9313.jpeg");
         background-position: center center;
         background-size: cover;
         background-repeat: no-repeat;
+        background-attachment: fixed;
         color: #f5f5f7;
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
         overflow-x: hidden;
@@ -41,80 +42,45 @@
         position: relative;
         z-index: 10;
         text-align: center;
-        padding: 14px 12px 4px;
-        font-size: 24px;
+        padding: 20px 12px 4px;
+        font-size: 27px;
         font-weight: 900;
         letter-spacing: 3px;
         text-transform: uppercase;
         color: #fff;
-        text-shadow: 0 0 10px rgba(193,18,31,0.95), 0 0 22px rgba(229,192,123,0.4), 0 2px 4px #000;
+        text-shadow:
+          0 0 10px rgba(193, 18, 31, 0.95),
+          0 0 24px rgba(229, 192, 123, 0.45),
+          0 2px 4px #000;
       }
       #brand b { color: #fff; font-weight: 900; }
       #brand::after {
-        content: "BY. RUZGAR PS4 HOST & STORE";
+        content: "PS4 EXPLOIT HOST";
         display: block;
-        margin-top: 3px;
-        font-size: 10px;
-        letter-spacing: 3px;
+        margin-top: 5px;
+        font-size: 11px;
+        letter-spacing: 4px;
         font-weight: 700;
         color: #e5c07b;
         opacity: 0.9;
       }
 
-      /* SEKME BUTONLARI */
-      .tabs {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        padding: 10px 12px;
-        background: rgba(6, 6, 10, 0.92);
-        border-bottom: 1px solid rgba(229, 192, 123, 0.25);
-        flex-wrap: wrap;
-      }
-
-      .tab-btn {
-        flex: 1 1 140px;
-        max-width: 230px;
-        padding: 11px 12px;
-        border-radius: 12px;
-        border: 1px solid rgba(229,192,123,0.45);
-        background: rgba(16, 16, 22, 0.95);
-        color: #e5c07b;
-        font-size: 14px;
-        font-weight: 900;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        cursor: pointer;
-      }
-
-      .tab-btn.active {
-        background: linear-gradient(135deg, #6b0000, #c1121f);
-        color: #fff;
-        border-color: #fff;
-        box-shadow: 0 0 16px rgba(193, 18, 31, 0.85);
-      }
-
-      .view {
-        display: none;
+      .shell {
         position: relative;
         z-index: 5;
-        max-width: 1080px;
+        max-width: 420px;
         margin: 0 auto;
-        padding: 12px 12px 20px;
+        padding: 14px 14px 20px;
       }
-      .view.active { display: block; }
 
-      .host-wrap { max-width: 400px; margin: 0 auto; }
-
-      .panel, .store-panel {
-        background: rgba(10, 10, 14, 0.88);
+      .panel {
+        background: rgba(10, 10, 14, 0.84);
         border: 1px solid rgba(229, 192, 123, 0.30);
         border-radius: 18px;
-        padding: 16px;
-        box-shadow: 0 12px 34px rgba(0,0,0,0.85);
+        padding: 18px;
+        box-shadow:
+          0 14px 40px rgba(0, 0, 0, 0.85),
+          0 0 24px rgba(193, 18, 31, 0.25);
       }
 
       .lede {
@@ -122,309 +88,139 @@
         text-align: center;
         font-size: 13px;
         font-weight: 800;
-        letter-spacing: 1.6px;
+        letter-spacing: 1.8px;
         text-transform: uppercase;
-        margin: 0 0 12px;
+        margin: 0 0 14px;
       }
 
       .pick {
         display: flex;
         flex-direction: column;
-        gap: 9px;
+        gap: 10px;
       }
 
       .opt {
         display: flex;
         align-items: center;
         gap: 12px;
-        background: rgba(255,255,255,0.06);
-        border: 1px solid rgba(255,255,255,0.16);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 12px;
-        padding: 11px 13px;
+        padding: 12px 14px;
         color: #f5f5f7;
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 700;
         cursor: pointer;
       }
-      .opt input { width: 18px; height: 18px; accent-color: #c1121f; }
-      .opt-auto { border-style: dashed; }
+      .opt input {
+        width: 18px;
+        height: 18px;
+        accent-color: #c1121f;
+      }
+      .opt-auto {
+        border-style: dashed;
+      }
 
       .btn {
         width: 100%;
-        padding: 13px;
+        padding: 14px;
         margin-top: 4px;
-        border: 1px solid rgba(255,255,255,0.25);
+        border: 1px solid rgba(255, 255, 255, 0.25);
         border-radius: 12px;
         background: linear-gradient(135deg, #6b0000 0%, #c1121f 55%, #780000 100%);
         color: #fff;
-        font-size: 17px;
+        font-size: 18px;
         font-weight: 900;
-        letter-spacing: 2px;
+        letter-spacing: 2.5px;
         text-transform: uppercase;
-        box-shadow: 0 0 16px rgba(193,18,31,0.7);
+        box-shadow: 0 0 18px rgba(193, 18, 31, 0.7);
         cursor: pointer;
+      }
+      .btn:active {
+        transform: scale(0.985);
       }
 
       .music-btn {
         width: 100%;
-        padding: 10px;
+        padding: 11px;
         margin-top: 4px;
-        border: 1px solid rgba(229,192,123,0.5);
+        border: 1px solid rgba(229, 192, 123, 0.5);
         border-radius: 12px;
-        background: rgba(229,192,123,0.14);
+        background: rgba(229, 192, 123, 0.14);
         color: #e5c07b;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 800;
+        letter-spacing: 1px;
         cursor: pointer;
       }
 
       .count {
         color: #e5c07b;
         text-align: center;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 700;
-        min-height: 16px;
-        margin: 5px 0 0;
-      }
-
-      /* STORE */
-      .store-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 8px;
-        flex-wrap: wrap;
-      }
-      .store-title {
-        margin: 0;
-        font-size: 17px;
-        font-weight: 900;
-        letter-spacing: 1.2px;
-        color: #e5c07b;
-      }
-      .store-note {
-        font-size: 11.5px;
-        color: #e2e2ea;
-        margin: 0 0 8px;
-        line-height: 1.4;
-        background: rgba(193,18,31,0.18);
-        border-left: 3px solid #c1121f;
-        padding: 7px 9px;
-        border-radius: 8px;
-      }
-      .store-controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-        margin-bottom: 10px;
-      }
-      .store-input {
-        flex: 1 1 160px;
-        min-width: 0;
-        background: rgba(255,255,255,0.09);
-        border: 1px solid rgba(255,255,255,0.22);
-        border-radius: 10px;
-        color: #fff;
-        padding: 9px 11px;
-        font-size: 13.5px;
-        outline: none;
-      }
-      .mini-btn {
-        background: linear-gradient(135deg, #780000, #c1121f);
-        border: 1px solid rgba(229,192,123,0.45);
-        color: #fff;
-        font-weight: 800;
-        font-size: 12px;
-        padding: 9px 12px;
-        border-radius: 10px;
-        cursor: pointer;
-      }
-      .mini-btn.alt {
-        background: rgba(255,255,255,0.10);
-        color: #e5c07b;
-      }
-
-      .game-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-        gap: 10px;
-      }
-      .game-card {
-        background: rgba(255,255,255,0.065);
-        border: 1px solid rgba(229,192,123,0.24);
-        border-radius: 12px;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .game-name {
-        font-size: 13.5px;
-        font-weight: 800;
-        color: #fff;
-        line-height: 1.25;
-        word-break: break-word;
-      }
-      .game-meta {
-        font-size: 11px;
-        color: #e5c07b;
-        opacity: 0.9;
-        margin-top: 2px;
-      }
-      .game-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 9px;
-        object-fit: cover;
-        float: left;
-        margin-right: 8px;
-        margin-bottom: 4px;
-        border: 1px solid rgba(255,255,255,0.18);
-      }
-      .release-list {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        clear: both;
-        margin-top: 4px;
-      }
-      .game-dl {
-        display: block;
-        text-decoration: none;
-        background: linear-gradient(135deg, #6b0000, #c1121f);
-        color: #fff;
-        font-weight: 800;
-        font-size: 12px;
-        padding: 8px 9px;
-        border-radius: 9px;
-        border: 1px solid rgba(255,255,255,0.22);
-        line-height: 1.25;
-      }
-      .game-dl small {
-        display: block;
-        font-weight: 600;
-        opacity: 0.9;
-        font-size: 10.5px;
-        margin-top: 2px;
-      }
-
-      .pager {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-top: 12px;
-        flex-wrap: wrap;
-      }
-      .pager-info {
-        color: #e5c07b;
-        font-size: 12.5px;
-        font-weight: 800;
-      }
-
-      .store-status {
-        font-size: 12px;
-        color: #e5c07b;
-        margin: 8px 0 0;
-        min-height: 16px;
-        text-align: center;
+        min-height: 18px;
+        margin: 6px 0 0;
+        text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
       }
 
       .byline {
         position: relative;
         z-index: 5;
         text-align: center;
-        margin: 6px 0 22px;
+        margin: 6px 0 26px;
         color: #e5c07b;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 800;
         letter-spacing: 2px;
-        text-shadow: 0 0 10px rgba(193,18,31,0.85);
+        text-shadow: 0 0 10px rgba(193, 18, 31, 0.85);
       }
     </style>
   </head>
   <body>
     <div id="brand"><b>By. Ruzgar</b></div>
 
-    <div class="tabs">
-      <button class="tab-btn active" type="button" data-tab="host">KIRMA (HOST)</button>
-      <button class="tab-btn" type="button" data-tab="store">BY.RUZGAR STORE</button>
+    <div class="shell">
+      <main class="panel">
+        <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
+
+        <form class="pick" id="pick">
+          <label class="opt">
+            <input type="radio" name="payload" value="hen" />
+            <span>ps4-hen</span>
+          </label>
+
+          <label class="opt">
+            <input type="radio" name="payload" value="goldhen" checked />
+            <span>GoldHEN</span>
+          </label>
+
+          <label class="opt opt-auto">
+            <input type="checkbox" id="auto" checked />
+            <span>autostart</span>
+          </label>
+
+          <button class="btn" type="submit">start</button>
+          <button class="music-btn" type="button" id="musicToggle">MÜZİK: AÇ / KAPAT</button>
+
+          <p class="count" id="musicStatus">Müzik bekleniyor...</p>
+          <p class="count" id="count"></p>
+          <p class="count" id="cache" aria-live="polite"></p>
+        </form>
+      </main>
     </div>
-
-    <!-- 1. KIRMA PANELİ -->
-    <section class="view active" id="view-host">
-      <div class="host-wrap">
-        <main class="panel">
-          <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
-
-          <form class="pick" id="pick">
-            <label class="opt">
-              <input type="radio" name="payload" value="hen" />
-              <span>ps4-hen</span>
-            </label>
-            <label class="opt">
-              <input type="radio" name="payload" value="goldhen" checked />
-              <span>GoldHEN</span>
-            </label>
-            <label class="opt opt-auto">
-              <input type="checkbox" id="auto" checked />
-              <span>autostart</span>
-            </label>
-
-            <button class="btn" type="submit">start</button>
-            <button class="music-btn" type="button" id="musicToggle">MÜZİK: AÇ / KAPAT</button>
-            <p class="count" id="musicStatus">Müzik kapalı</p>
-            <p class="count" id="count"></p>
-            <p class="count" id="cache" aria-live="polite"></p>
-          </form>
-        </main>
-      </div>
-    </section>
-
-    <!-- 2. STORE PANELİ -->
-    <section class="view" id="view-store">
-      <div class="store-panel">
-        <div class="store-head">
-          <h2 class="store-title">BY.RUZGAR KATALOĞU</h2>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="mini-btn alt" type="button" id="toggleImgs">KAPAKLARI GÖSTER</button>
-            <button class="mini-btn" type="button" id="reloadCatalog">YENİLE</button>
-          </div>
-        </div>
-
-        <p class="store-note">
-          <b>Archive.org</b> ve <b>LekoStore</b> linkleri doğrudan PS4 indirmesine düşer: <b>Bildirimler → İndirilenler</b>'den kur.
-          <b>MediaFire / VikingFile</b> sayfa açar, oradaki indirme butonuna basıp beklemek gerekir.
-        </p>
-
-        <div class="store-controls">
-          <input id="searchInput" class="store-input" type="search" placeholder="Oyun ara (PES, GTA, God of War...)" />
-          <button class="mini-btn" type="button" id="loadPhBtn">BY.RUZGAR KATALOĞUNU ÇEK</button>
-        </div>
-
-        <div id="gameGrid" class="game-grid"></div>
-
-        <div class="pager">
-          <button class="mini-btn alt" type="button" id="prevPage">◀ ÖNCEKİ</button>
-          <span class="pager-info" id="pageInfo">Sayfa 1 / 1</span>
-          <button class="mini-btn alt" type="button" id="nextPage">SONRAKİ ▶</button>
-        </div>
-
-        <p id="storeStatus" class="store-status">Mağaza hazır. Katalog çekiliyor...</p>
-      </div>
-    </section>
 
     <p class="byline">By. Ruzgar</p>
 
-    <audio id="bgMusic" src="ceza.mp3" loop preload="none"></audio>
+    <!-- Arka plan müziği -->
+    <audio id="bgMusic" src="ceza.mp3" loop preload="auto"></audio>
 
-    <!-- Kırma motoru -->
+    <!-- Kırma motoru (orijinal) -->
     <script src="launch.js"></script>
 
     <script>
       (function () {
-        /* Eski önbellek / service worker varsa temizle */
+        /* Eski service worker / önbellek kalıntısı varsa temizle */
         try {
           if ("serviceWorker" in navigator) {
             navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -433,309 +229,55 @@
           }
         } catch (e) {}
 
-        /* ---------- SEKMELER ---------- */
-        var tabBtns = document.querySelectorAll(".tab-btn");
-        var viewHost = document.getElementById("view-host");
-        var viewStore = document.getElementById("view-store");
-        var storeInitialized = false;
+        /* Müzik kontrolü */
+        var audio = document.getElementById("bgMusic");
+        var btn = document.getElementById("musicToggle");
+        var status = document.getElementById("musicStatus");
 
-        function switchTab(name) {
-          tabBtns.forEach(function (b) {
-            b.classList.toggle("active", b.getAttribute("data-tab") === name);
-          });
-          if (name === "host") {
-            viewHost.classList.add("active");
-            viewStore.classList.remove("active");
-          } else {
-            viewStore.classList.add("active");
-            viewHost.classList.remove("active");
-            if (!storeInitialized) {
-              storeInitialized = true;
-              initStore();
-            }
-          }
+        function updateStatus() {
+          if (!audio) return;
+          status.textContent = audio.paused
+            ? "Müzik: Kapalı (Açmak için dokun)"
+            : "Müzik: Çalıyor 🎵";
         }
 
-        tabBtns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            switchTab(b.getAttribute("data-tab"));
-          });
-        });
-
-        /* ---------- MÜZİK ---------- */
-        var audio = document.getElementById("bgMusic");
-        var musicBtn = document.getElementById("musicToggle");
-        var musicStatus = document.getElementById("musicStatus");
-
-        function updateMusicStatus() {
+        function playMusic() {
           if (!audio) return;
-          musicStatus.textContent = audio.paused ? "Müzik kapalı" : "Müzik çalıyor 🎵";
+          audio.volume = 0.65;
+          var p = audio.play();
+          if (p && p.catch) {
+            p.catch(function () {
+              status.textContent = "Tarayıcı sesi engelledi, butona dokun";
+            });
+          }
+          setTimeout(updateStatus, 250);
         }
 
         function toggleMusic() {
           if (!audio) return;
-          if (audio.paused) {
-            audio.volume = 0.65;
-            var p = audio.play();
-            if (p && p.catch) {
-              p.catch(function () {
-                musicStatus.textContent = "Tarayıcı sesi engelledi";
-              });
-            }
-          } else {
+          if (audio.paused) playMusic();
+          else {
             audio.pause();
+            updateStatus();
           }
-          setTimeout(updateMusicStatus, 200);
         }
 
-        if (musicBtn) musicBtn.addEventListener("click", toggleMusic);
+        if (btn) btn.addEventListener("click", toggleMusic);
+
+        ["touchstart", "click", "keydown"].forEach(function (evt) {
+          document.addEventListener(evt, playMusic, { passive: true });
+        });
+
         if (audio) {
-          audio.addEventListener("playing", updateMusicStatus);
-          audio.addEventListener("pause", updateMusicStatus);
-        }
-        updateMusicStatus();
-
-        /* ---------- STORE ---------- */
-        var grid = document.getElementById("gameGrid");
-        var storeStatus = document.getElementById("storeStatus");
-        var searchInput = document.getElementById("searchInput");
-        var reloadBtn = document.getElementById("reloadCatalog");
-        var loadPhBtn = document.getElementById("loadPhBtn");
-        var prevBtn = document.getElementById("prevPage");
-        var nextBtn = document.getElementById("nextPage");
-        var pageInfo = document.getElementById("pageInfo");
-        var toggleImgsBtn = document.getElementById("toggleImgs");
-
-        var CATALOG_URLS = [
-          "catalog.json",
-          "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/refs/heads/main/catalog.json",
-          "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/main/catalog.json"
-        ];
-
-        var PAGE_SIZE = 12;
-        var allGames = [];
-        var filteredGames = [];
-        var currentPage = 1;
-        var showImages = false; /* PS4 kasmasın diye varsayılan kapalı */
-
-        function formatBytes(bytes) {
-          if (!bytes || isNaN(bytes)) return "";
-          var gb = bytes / (1024 * 1024 * 1024);
-          if (gb >= 1) return gb.toFixed(1) + " GB";
-          var mb = bytes / (1024 * 1024);
-          return Math.round(mb) + " MB";
-        }
-
-        function normalizePhGames(data) {
-          var rawList = [];
-          if (data && Array.isArray(data.games)) rawList = data.games;
-          else if (Array.isArray(data)) rawList = data;
-
-          var out = [];
-          rawList.forEach(function (g) {
-            if (!g) return;
-            var rels = Array.isArray(g.releases) ? g.releases : [];
-            if (!rels.length) return;
-
-            var title = g.title || g.id || "Oyun";
-            var cover = "";
-            if (g.art) {
-              if (g.art.cover) cover = g.art.cover;
-              else if (Array.isArray(g.art.coverFallbacks) && g.art.coverFallbacks[0]) {
-                cover = g.art.coverFallbacks[0];
-              }
-            }
-
-            var genres = Array.isArray(g.genres) ? g.genres.slice(0, 2).join(" · ") : "";
-            var turkish = g.turkish ? "🇹🇷" : "";
-
-            var releases = [];
-            rels.forEach(function (r) {
-              if (!r) return;
-              var url = r.url || r.browserUrl || "";
-              if (!url) return;
-              var size = formatBytes(r.sizeBytes);
-              var fmt = (r.format || "pkg").toUpperCase();
-              var cat = r.category === "patch" ? "YAMA" : fmt;
-              releases.push({
-                url: url,
-                label: r.label || r.filename || "",
-                size: size,
-                category: cat
-              });
-            });
-
-            if (!releases.length) return;
-
-            out.push({
-              title: title,
-              icon: cover,
-              meta: [genres, turkish].filter(Boolean).join(" "),
-              releases: releases
-            });
-          });
-
-          return out;
-        }
-
-        function applyFilter() {
-          var q = (searchInput && searchInput.value ? searchInput.value : "").toLowerCase().trim();
-          if (!q) {
-            filteredGames = allGames.slice();
-          } else {
-            filteredGames = allGames.filter(function (g) {
-              return g.title.toLowerCase().indexOf(q) !== -1;
-            });
-          }
-          currentPage = 1;
-          renderPage();
-        }
-
-        function renderPage() {
-          grid.innerHTML = "";
-          var total = filteredGames.length;
-          var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-          if (currentPage > totalPages) currentPage = totalPages;
-
-          var start = (currentPage - 1) * PAGE_SIZE;
-          var slice = filteredGames.slice(start, start + PAGE_SIZE);
-
-          slice.forEach(function (g) {
-            var card = document.createElement("div");
-            card.className = "game-card";
-
-            if (showImages && g.icon) {
-              var img = document.createElement("img");
-              img.className = "game-icon";
-              img.loading = "lazy";
-              img.src = g.icon;
-              img.onerror = function () { this.style.display = "none"; };
-              card.appendChild(img);
-            }
-
-            var name = document.createElement("div");
-            name.className = "game-name";
-            name.textContent = g.title;
-            card.appendChild(name);
-
-            var meta = document.createElement("div");
-            meta.className = "game-meta";
-            meta.textContent = g.meta || "PS4 PKG";
-            card.appendChild(meta);
-
-            var relWrap = document.createElement("div");
-            relWrap.className = "release-list";
-
-            g.releases.forEach(function (r, idx) {
-              var a = document.createElement("a");
-              a.className = "game-dl";
-              a.href = r.url;
-              a.target = "_blank";
-              a.rel = "noopener";
-
-              var line1 = (g.releases.length > 1 ? (idx + 1) + ". " : "") +
-                "İNDİR · " + r.category + (r.size ? " (" + r.size + ")" : "");
-              var span = document.createElement("span");
-              span.textContent = line1;
-              a.appendChild(span);
-
-              if (r.label) {
-                var s = document.createElement("small");
-                s.textContent = r.label;
-                a.appendChild(s);
-              }
-
-              a.addEventListener("click", function () {
-                storeStatus.textContent =
-                  "İndirme başlatıldı: " + g.title + " → Bildirimler / İndirilenler'den kur.";
-              });
-
-              relWrap.appendChild(a);
-            });
-
-            card.appendChild(relWrap);
-            grid.appendChild(card);
-          });
-
-          pageInfo.textContent = "Sayfa " + currentPage + " / " + totalPages + " (" + total + " oyun)";
-          prevBtn.disabled = currentPage <= 1;
-          nextBtn.disabled = currentPage >= totalPages;
-
-          storeStatus.textContent = total === 0 ? "Oyun bulunamadı." : "Gösterilen: " + slice.length + " / " + total;
-        }
-
-        function fetchJson(url, cb) {
-          var sep = url.indexOf("?") === -1 ? "?" : "&";
-          var finalUrl = url + sep + "t=" + Date.now();
-
-          if (!window.fetch) {
-            cb(new Error("fetch desteklenmiyor"));
-            return;
-          }
-
-          fetch(finalUrl, { cache: "no-store" })
-            .then(function (r) {
-              if (!r.ok) throw new Error("HTTP " + r.status);
-              return r.json();
-            })
-            .then(function (data) { cb(null, data); })
-            .catch(function (err) {
-              var proxied = "https://api.allorigins.win/raw?url=" + encodeURIComponent(finalUrl);
-              fetch(proxied, { cache: "no-store" })
-                .then(function (r2) {
-                  if (!r2.ok) throw new Error("Proxy HTTP " + r2.status);
-                  return r2.json();
-                })
-                .then(function (d2) { cb(null, d2); })
-                .catch(function (e2) { cb(e2 || err); });
-            });
-        }
-
-        function loadCatalogFrom(index) {
-          if (index >= CATALOG_URLS.length) {
-            storeStatus.textContent = "Katalog bulunamadı. Depoya catalog.json ekle.";
-            return;
-          }
-          storeStatus.textContent = "By.Ruzgar Kataloğu çekiliyor...";
-          fetchJson(CATALOG_URLS[index], function (err, data) {
-            if (!err && data) {
-              var arr = normalizePhGames(data);
-              if (arr.length > 0) {
-                allGames = arr;
-                applyFilter();
-                return;
-              }
-            }
-            loadCatalogFrom(index + 1);
+          audio.addEventListener("playing", updateStatus);
+          audio.addEventListener("pause", updateStatus);
+          audio.addEventListener("error", function () {
+            status.textContent = "ceza.mp3 yüklenemedi (dosya/format)";
           });
         }
 
-        function initStore() {
-          if (searchInput) searchInput.addEventListener("input", applyFilter);
-          if (reloadBtn) reloadBtn.addEventListener("click", function () { loadCatalogFrom(0); });
-          if (loadPhBtn) loadPhBtn.addEventListener("click", function () { loadCatalogFrom(0); });
-
-          if (prevBtn) {
-            prevBtn.addEventListener("click", function () {
-              if (currentPage > 1) { currentPage--; renderPage(); }
-            });
-          }
-          if (nextBtn) {
-            nextBtn.addEventListener("click", function () {
-              var totalPages = Math.max(1, Math.ceil(filteredGames.length / PAGE_SIZE));
-              if (currentPage < totalPages) { currentPage++; renderPage(); }
-            });
-          }
-          if (toggleImgsBtn) {
-            toggleImgsBtn.addEventListener("click", function () {
-              showImages = !showImages;
-              toggleImgsBtn.textContent = showImages ? "KAPAKLARI GİZLE" : "KAPAKLARI GÖSTER";
-              renderPage();
-            });
-          }
-
-          loadCatalogFrom(0);
-        }
+        playMusic();
+        updateStatus();
       })();
     </script>
   </body>
