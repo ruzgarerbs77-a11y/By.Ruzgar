@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Ornek Oyun 1",
+    "url": "https://ornek-sunucu.com/oyun1.pkg",
+    "icon": "https://ornek-sunucu.com/icon1.png",
+    "size": "12 GB"
+  },
+  {
+    "title": "Ornek Oyun 2",
+    "url": "https://ornek-sunucu.com/oyun2.pkg",
+    "size": "4.5 GB"
+  }
+]
