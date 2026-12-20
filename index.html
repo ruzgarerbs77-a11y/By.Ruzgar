@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>By. Ruzgar | PS4 Host & Store</title>
+    <title>By. Ruzgar | PS4 Host & PKG Store</title>
     <link rel="stylesheet" href="style.css" />
     <style>
       html, body {
@@ -30,7 +30,7 @@
         top: 0; left: 0; right: 0;
         height: 3px;
         background: linear-gradient(90deg, #780000, #c1121f, #e5c07b, #c1121f, #780000);
-        z-index: 20;
+        z-index: 30;
         pointer-events: none;
       }
 
@@ -38,7 +38,7 @@
         position: relative !important;
         z-index: 5 !important;
         text-align: center !important;
-        padding: 20px 12px 4px !important;
+        padding: 18px 12px 2px !important;
         font-size: 26px !important;
         font-weight: 900 !important;
         letter-spacing: 3px !important;
@@ -48,9 +48,9 @@
       }
       #brand b { color: #fff !important; font-weight: 900 !important; }
       #brand::after {
-        content: "PS4 EXPLOIT HOST & PKG STORE";
+        content: "BY. RUZGAR PS4 HOST & STORE";
         display: block;
-        margin-top: 5px;
+        margin-top: 4px;
         font-size: 11px;
         letter-spacing: 3px;
         font-weight: 600;
@@ -58,35 +58,62 @@
         opacity: 0.85;
       }
 
-      /* Ana iki sütun düzeni */
-      .layout {
+      /* ---------- SEKME BUTONLARI (KIRMA / PKG STORE) ---------- */
+      .tabs {
+        position: relative;
+        z-index: 6;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 14px 4px;
+        max-width: 1120px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        flex: 1 1 160px;
+        max-width: 240px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(229,192,123,0.4);
+        background: rgba(10,10,14,0.82);
+        color: #e5c07b;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #6b0000, #c1121f);
+        color: #fff;
+        box-shadow: 0 0 20px rgba(193,18,31,0.75);
+        border-color: #fff;
+      }
+
+      .view {
+        display: none;
         position: relative;
         z-index: 5;
         max-width: 1120px;
         margin: 0 auto;
-        padding: 10px 14px 20px;
+        padding: 8px 14px 20px;
         box-sizing: border-box;
-        display: grid;
-        grid-template-columns: 400px 1fr;
-        gap: 16px;
-        align-items: start;
+      }
+      .view.active {
+        display: block;
       }
 
-      @media (max-width: 820px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .shell {
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
+      .host-wrap {
+        max-width: 420px;
+        margin: 0 auto;
       }
 
       .panel, .store-panel {
-        background: rgba(10, 10, 14, 0.80) !important;
+        background: rgba(10, 10, 14, 0.82) !important;
         border: 1px solid rgba(229, 192, 123, 0.28) !important;
         border-radius: 18px !important;
         padding: 18px !important;
@@ -166,7 +193,7 @@
         margin: 6px 0 0 !important;
       }
 
-      /* ---------- SAĞ TARAF: OYUN MAĞAZASI ---------- */
+      /* ---------- PKG STORE ALANI ---------- */
       .store-head {
         display: flex;
         justify-content: space-between;
@@ -200,7 +227,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
       }
 
       .store-input {
@@ -230,9 +257,9 @@
 
       .game-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
         gap: 12px;
-        max-height: 62vh;
+        max-height: 64vh;
         overflow-y: auto;
         padding-right: 4px;
       }
@@ -254,8 +281,8 @@
       }
 
       .game-icon {
-        width: 54px;
-        height: 54px;
+        width: 56px;
+        height: 56px;
         border-radius: 10px;
         object-fit: cover;
         background: #181820;
@@ -277,6 +304,13 @@
         opacity: 0.85;
       }
 
+      .release-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 2px;
+      }
+
       .game-dl {
         display: block;
         text-align: center;
@@ -284,31 +318,21 @@
         background: linear-gradient(135deg, #6b0000, #c1121f);
         color: #fff;
         font-weight: 800;
-        font-size: 13px;
-        padding: 9px 10px;
+        font-size: 12.5px;
+        padding: 8px 10px;
         border-radius: 10px;
         border: 1px solid rgba(255,255,255,0.2);
-        letter-spacing: 0.8px;
+        letter-spacing: 0.5px;
+        line-height: 1.3;
       }
 
-      .game-dl:active {
-        transform: scale(0.98);
-      }
+      .game-dl:active { transform: scale(0.98); }
 
       .store-status {
         font-size: 12px;
         color: #e5c07b;
-        margin: 6px 0 0;
+        margin: 8px 0 0;
         min-height: 16px;
-      }
-
-      .add-box {
-        margin-top: 12px;
-        padding-top: 10px;
-        border-top: 1px dashed rgba(255,255,255,0.2);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
       }
 
       .byline {
@@ -327,9 +351,15 @@
   <body>
     <div id="brand"><b>By. Ruzgar</b></div>
 
-    <div class="layout">
-      <!-- SOL: GOLDHEN / KIRMA PANELİ -->
-      <div class="shell">
+    <!-- İKİ ANA BUTON: KIRMA VE PKG STORE -->
+    <div class="tabs">
+      <button class="tab-btn active" type="button" data-tab="host">KIRMA (HOST)</button>
+      <button class="tab-btn" type="button" data-tab="store">PKG STORE</button>
+    </div>
+
+    <!-- 1. GÖRÜNÜM: KIRMA PANELİ -->
+    <section class="view active" id="view-host">
+      <div class="host-wrap">
         <main class="panel">
           <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
 
@@ -355,35 +385,31 @@
           </form>
         </main>
       </div>
+    </section>
 
-      <!-- SAĞ: OYUN MAĞAZASI -->
-      <section class="store-panel">
+    <!-- 2. GÖRÜNÜM: PKG STORE -->
+    <section class="view" id="view-store">
+      <div class="store-panel">
         <div class="store-head">
           <h2 class="store-title">OYUNLAR (PKG STORE)</h2>
           <button class="mini-btn" type="button" id="reloadCatalog">YENİLE</button>
         </div>
 
         <p class="store-note">
-          Oyunun yanındaki <b>İNDİR (.PKG)</b> butonuna bas → PS4 arka planda indirir →
+          Oyunun altındaki <b>İNDİR (.PKG)</b> butonuna bas → PS4 arka planda indirir →
           <b>Bildirimler (Notifications) → İndirilenler</b> kısmından <b>Kur</b> de → oyun ana ekrana düşer.
+          Bazı PS1/PSP oyunları <b>.rar</b> arşivi şeklindedir; onları telefonda/PC'de açıp içindeki <b>.pkg</b> dosyasını kurmalısın.
         </p>
 
         <div class="store-controls">
-          <input id="searchInput" class="store-input" type="search" placeholder="Oyun ara..." />
-          <input id="catalogUrl" class="store-input" type="url" placeholder="Katalog JSON URL (isteğe bağlı)" />
-          <button class="mini-btn" type="button" id="loadUrlBtn">KATALOĞU ÇEK</button>
+          <input id="searchInput" class="store-input" type="search" placeholder="Oyun ara (PES, GTA, God of War...)" />
+          <button class="mini-btn" type="button" id="loadPhBtn">PHSTORE KATALOĞUNU ÇEK</button>
         </div>
 
         <div id="gameGrid" class="game-grid"></div>
-        <p id="storeStatus" class="store-status">Oyun listesi yükleniyor...</p>
-
-        <div class="add-box">
-          <input id="manualTitle" class="store-input" placeholder="Oyun adı (elle ekle)" />
-          <input id="manualUrl" class="store-input" placeholder="https://.../oyun.pkg" />
-          <button class="mini-btn" type="button" id="addManualBtn">LİSTELE EKLE</button>
-        </div>
-      </section>
-    </div>
+        <p id="storeStatus" class="store-status">Katalog yükleniyor...</p>
+      </div>
+    </section>
 
     <p class="byline">By. Ruzgar</p>
 
@@ -392,6 +418,30 @@
     <script src="launch.js"></script>
     <script>
       (function () {
+        /* ---------- SEKMELER (KIRMA / PKG STORE) ---------- */
+        var tabBtns = document.querySelectorAll(".tab-btn");
+        var viewHost = document.getElementById("view-host");
+        var viewStore = document.getElementById("view-store");
+
+        function switchTab(name) {
+          tabBtns.forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-tab") === name);
+          });
+          if (name === "host") {
+            viewHost.classList.add("active");
+            viewStore.classList.remove("active");
+          } else {
+            viewStore.classList.add("active");
+            viewHost.classList.remove("active");
+          }
+        }
+
+        tabBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            switchTab(b.getAttribute("data-tab"));
+          });
+        });
+
         /* ---------- MÜZİK ---------- */
         var audio = document.getElementById("bgMusic");
         var btn = document.getElementById("musicToggle");
@@ -434,16 +484,12 @@
         }
         updateStatus();
 
-        /* ---------- OYUN MAĞAZASI ---------- */
+        /* ---------- PHSTORE KATALOĞU VE OYUN LİSTESİ ---------- */
         var grid = document.getElementById("gameGrid");
         var storeStatus = document.getElementById("storeStatus");
         var searchInput = document.getElementById("searchInput");
-        var catalogUrlInput = document.getElementById("catalogUrl");
-        var loadUrlBtn = document.getElementById("loadUrlBtn");
         var reloadBtn = document.getElementById("reloadCatalog");
-        var manualTitle = document.getElementById("manualTitle");
-        var manualUrl = document.getElementById("manualUrl");
-        var addManualBtn = document.getElementById("addManualBtn");
+        var loadPhBtn = document.getElementById("loadPhBtn");
 
         var DEFAULT_ICON =
           "data:image/svg+xml;utf8," +
@@ -456,49 +502,64 @@
             '</svg>'
           );
 
+        // Öncelik: depodaki catalog.json -> yoksa PHStore ana katalog linki
+        var CATALOG_URLS = [
+          "catalog.json",
+          "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/main/catalog.json"
+        ];
+
         var allGames = [];
 
-        function normalizeGames(raw) {
-          var list = [];
-          if (!raw) return list;
-          if (Array.isArray(raw)) list = raw;
-          else if (Array.isArray(raw.games)) list = raw.games;
-          else if (Array.isArray(raw.items)) list = raw.items;
-          else if (Array.isArray(raw.packages)) list = raw.packages;
-          else if (typeof raw === "object") {
-            for (var k in raw) {
-              if (Object.prototype.hasOwnProperty.call(raw, k)) {
-                var v = raw[k];
-                if (v && typeof v === "object") {
-                  v._key = k;
-                  list.push(v);
-                }
-              }
-            }
-          }
-
-          return list.map(function (item) {
-            var title =
-              item.title || item.name || item.TITLE || item.Title || item.id || item._key || "Bilinmeyen Oyun";
-            var url =
-              item.url || item.link || item.pkg || item.download || item.PKG || item.URL || "";
-            var icon =
-              item.icon || item.img || item.image || item.ICON || item.cover || DEFAULT_ICON;
-            var meta =
-              item.size || item.version || item.region || item.desc || "";
-            return { title: String(title), url: String(url), icon: String(icon), meta: String(meta) };
-          }).filter(function (g) { return g.url && g.url.indexOf("http") === 0; });
+        function formatBytes(bytes) {
+          if (!bytes || isNaN(bytes)) return "";
+          var gb = bytes / (1024 * 1024 * 1024);
+          if (gb >= 1) return gb.toFixed(1) + " GB";
+          var mb = bytes / (1024 * 1024);
+          return Math.round(mb) + " MB";
         }
 
-        function getManualGames() {
-          try {
-            var raw = localStorage.getItem("ruzgar_manual_games");
-            return raw ? JSON.parse(raw) : [];
-          } catch (e) { return []; }
-        }
+        function normalizePhGames(data) {
+          var rawList = [];
+          if (data && Array.isArray(data.games)) rawList = data.games;
+          else if (Array.isArray(data)) rawList = data;
 
-        function saveManualGames(arr) {
-          try { localStorage.setItem("ruzgar_manual_games", JSON.stringify(arr)); } catch (e) {}
+          var out = [];
+          rawList.forEach(function (g) {
+            if (!g || !g.releases || !g.releases.length) return;
+
+            var title = g.title || g.id || "Oyun";
+            var cover = (g.art && (g.art.cover || (g.art.coverFallbacks && g.art.coverFallbacks[0]))) || DEFAULT_ICON;
+            var genres = Array.isArray(g.genres) ? g.genres.slice(0, 2).join(" · ") : "";
+            var turkish = g.turkish ? "🇹🇷 Türkçe" : "";
+
+            var releases = g.releases.map(function (r) {
+              var url = r.url || r.browserUrl || "";
+              if (!url) return null;
+              var size = formatBytes(r.sizeBytes);
+              var ver = r.version ? "v" + r.version : "";
+              var label = r.label || r.filename || "İNDİR";
+              var fmt = (r.format || "pkg").toUpperCase();
+              var cat = r.category === "patch" ? "YAMA" : fmt;
+              return {
+                url: url,
+                label: label,
+                size: size,
+                version: ver,
+                category: cat
+              };
+            }).filter(Boolean);
+
+            if (!releases.length) return;
+
+            out.push({
+              title: title,
+              icon: cover,
+              meta: [genres, turkish].filter(Boolean).join(" · "),
+              releases: releases
+            });
+          });
+
+          return out;
         }
 
         function renderGames(filterText) {
@@ -528,31 +589,43 @@
 
             var meta = document.createElement("div");
             meta.className = "game-meta";
-            meta.textContent = g.meta ? g.meta : "PKG Paketi";
+            meta.textContent = g.meta || "PS4 PKG";
 
             info.appendChild(name);
             info.appendChild(meta);
             top.appendChild(img);
             top.appendChild(info);
+            card.appendChild(top);
 
-            var a = document.createElement("a");
-            a.className = "game-dl";
-            a.href = g.url;
-            a.setAttribute("download", "");
-            a.textContent = "İNDİR (.PKG)";
-            a.addEventListener("click", function () {
-              storeStatus.textContent =
-                "İndirme başlatıldı: " + g.title + " → Bildirimler / İndirilenler'den kur.";
+            var relWrap = document.createElement("div");
+            relWrap.className = "release-list";
+
+            g.releases.forEach(function (r, idx) {
+              var a = document.createElement("a");
+              a.className = "game-dl";
+              a.href = r.url;
+              a.target = "_blank";
+              a.rel = "noopener";
+              var parts = ["İNDİR", r.category];
+              if (r.size) parts.push("(" + r.size + ")");
+              a.textContent = parts.join(" · ");
+              if (g.releases.length > 1) {
+                a.textContent = (idx + 1) + ". " + a.textContent;
+              }
+              a.title = r.label || r.url;
+              a.addEventListener("click", function () {
+                storeStatus.textContent =
+                  "İndirme başlatıldı: " + g.title + " → Bildirimler / İndirilenler'den kur.";
+              });
+              relWrap.appendChild(a);
             });
 
-            card.appendChild(top);
-            card.appendChild(a);
+            card.appendChild(relWrap);
             grid.appendChild(card);
           });
 
           if (shown === 0) {
-            storeStatus.textContent =
-              "Oyun bulunamadı. Depoya games.json ekleyebilir veya yukarıdan Katalog URL girebilirsin.";
+            storeStatus.textContent = "Oyun bulunamadı.";
           } else {
             storeStatus.textContent = shown + " oyun listelendi.";
           }
@@ -564,10 +637,10 @@
               .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
               .then(function (data) { cb(null, data); })
               .catch(function (err) {
-                // CORS fallback
+                // CORS proxy yedeği
                 var proxied = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
                 fetch(proxied)
-                  .then(function (r2) { return r2.json(); })
+                  .then(function (r2) { if (!r2.ok) throw new Error("Proxy HTTP " + r2.status); return r2.json(); })
                   .then(function (d2) { cb(null, d2); })
                   .catch(function (e2) { cb(e2 || err); });
               });
@@ -576,52 +649,23 @@
           }
         }
 
-        function mergeGames(newGames, replace) {
-          var manual = getManualGames();
-          if (replace) allGames = [];
-          allGames = allGames.concat(newGames, manual);
-          renderGames(searchInput ? searchInput.value : "");
-        }
-
-        function loadLocalCatalog() {
-          storeStatus.textContent = "games.json aranıyor...";
-          fetchJson("games.json?v=" + Date.now(), function (err, data) {
+        function loadCatalogFrom(index) {
+          if (index >= CATALOG_URLS.length) {
+            storeStatus.textContent = "Katalog yüklenemedi. Depoya catalog.json ekleyip tekrar dene.";
+            return;
+          }
+          var url = CATALOG_URLS[index] + (index === 0 ? "?v=" + Date.now() : "");
+          storeStatus.textContent = "Katalog çekiliyor: " + (index === 0 ? "depodaki catalog.json" : "PHStore") + "...";
+          fetchJson(url, function (err, data) {
             if (!err && data) {
-              var arr = normalizeGames(data);
+              var arr = normalizePhGames(data);
               if (arr.length > 0) {
-                mergeGames(arr, true);
+                allGames = arr;
+                renderGames(searchInput ? searchInput.value : "");
                 return;
               }
             }
-            // games.json yoksa elle eklenenler + varsayılan katalog URL
-            var savedUrl = "";
-            try { savedUrl = localStorage.getItem("ruzgar_catalog_url") || ""; } catch (e) {}
-            if (savedUrl) {
-              catalogUrlInput.value = savedUrl;
-              loadRemoteCatalog(savedUrl, true);
-            } else {
-              mergeGames([], true);
-              storeStatus.textContent =
-                "games.json bulunamadı. Yukarıdan bir Katalog JSON URL'si gir veya elle PKG ekle.";
-            }
-          });
-        }
-
-        function loadRemoteCatalog(url, silent) {
-          if (!url) return;
-          try { localStorage.setItem("ruzgar_catalog_url", url); } catch (e) {}
-          if (!silent) storeStatus.textContent = "Katalog çekiliyor...";
-          fetchJson(url, function (err, data) {
-            if (err) {
-              storeStatus.textContent = "Katalog çekilemedi (CORS/URL hatası): " + (err.message || err);
-              return;
-            }
-            var arr = normalizeGames(data);
-            if (arr.length === 0) {
-              storeStatus.textContent = "Katalogda geçerli .pkg linki bulunamadı.";
-              return;
-            }
-            mergeGames(arr, true);
+            loadCatalogFrom(index + 1);
           });
         }
 
@@ -631,35 +675,33 @@
           });
         }
 
-        if (loadUrlBtn) {
-          loadUrlBtn.addEventListener("click", function () {
-            loadRemoteCatalog(catalogUrlInput.value.trim(), false);
-          });
-        }
-
         if (reloadBtn) {
-          reloadBtn.addEventListener("click", loadLocalCatalog);
-        }
-
-        if (addManualBtn) {
-          addManualBtn.addEventListener("click", function () {
-            var t = manualTitle.value.trim();
-            var u = manualUrl.value.trim();
-            if (!t || !u || u.indexOf("http") !== 0) {
-              storeStatus.textContent = "Geçerli oyun adı ve http(s) .pkg linki gir.";
-              return;
-            }
-            var manual = getManualGames();
-            manual.unshift({ title: t, url: u, icon: DEFAULT_ICON, meta: "Elle eklendi" });
-            saveManualGames(manual);
-            manualTitle.value = "";
-            manualUrl.value = "";
-            mergeGames([], false);
-            storeStatus.textContent = "Oyun eklendi: " + t;
+          reloadBtn.addEventListener("click", function () {
+            loadCatalogFrom(0);
           });
         }
 
-        loadLocalCatalog();
+        if (loadPhBtn) {
+          loadPhBtn.addEventListener("click", function () {
+            // Sadece uzak PHStore kataloğunu zorla çek
+            storeStatus.textContent = "PHStore kataloğu çekiliyor...";
+            fetchJson(CATALOG_URLS[1], function (err, data) {
+              if (err) {
+                storeStatus.textContent = "PHStore kataloğu çekilemedi: " + (err.message || err);
+                return;
+              }
+              var arr = normalizePhGames(data);
+              if (!arr.length) {
+                storeStatus.textContent = "Katalogda oyun bulunamadı.";
+                return;
+              }
+              allGames = arr;
+              renderGames(searchInput ? searchInput.value : "");
+            });
+          });
+        }
+
+        loadCatalogFrom(0);
       })();
     </script>
   </body>
