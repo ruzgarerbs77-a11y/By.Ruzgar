@@ -1,27 +1,28 @@
 <!doctype html>
-<html class="landing" lang="tr">
+<html lang="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>By. Ruzgar | PS4 Host & PKG Store</title>
-    <link rel="stylesheet" href="style.css" />
     <style>
+      * { box-sizing: border-box; }
+
       html, body {
-        min-height: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background-color: #060608 !important;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #060608;
         background-image:
-          radial-gradient(circle at 50% 18%, rgba(193, 18, 31, 0.28), transparent 58%),
-          linear-gradient(180deg, rgba(6, 6, 10, 0.58) 0%, rgba(5, 5, 8, 0.85) 62%, rgba(3, 3, 5, 0.97) 100%),
-          url("IMG_9313.jpeg") !important;
-        background-position: center center, center center, center 22% !important;
-        background-size: cover, cover, cover !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
-        color: #f5f5f7 !important;
-        font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
-        overflow-x: hidden !important;
+          radial-gradient(circle at 50% 18%, rgba(193, 18, 31, 0.30), transparent 58%),
+          linear-gradient(180deg, rgba(6, 6, 10, 0.62) 0%, rgba(5, 5, 8, 0.86) 62%, rgba(3, 3, 5, 0.97) 100%),
+          url("IMG_9313.jpeg");
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        color: #f5f5f7;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        overflow-x: hidden;
       }
 
       body::before {
@@ -30,54 +31,58 @@
         top: 0; left: 0; right: 0;
         height: 3px;
         background: linear-gradient(90deg, #780000, #c1121f, #e5c07b, #c1121f, #780000);
-        z-index: 30;
+        z-index: 50;
         pointer-events: none;
       }
 
+      /* ÜST BAŞLIK */
       #brand {
-        position: relative !important;
-        z-index: 5 !important;
-        text-align: center !important;
-        padding: 18px 12px 2px !important;
-        font-size: 26px !important;
-        font-weight: 900 !important;
-        letter-spacing: 3px !important;
-        text-transform: uppercase !important;
-        color: #fff !important;
-        text-shadow: 0 0 10px rgba(193,18,31,0.9), 0 0 24px rgba(229,192,123,0.45), 0 2px 4px #000 !important;
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding: 16px 12px 4px;
+        font-size: 26px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 0 0 10px rgba(193,18,31,0.95), 0 0 24px rgba(229,192,123,0.45), 0 2px 4px #000;
       }
-      #brand b { color: #fff !important; font-weight: 900 !important; }
+      #brand b { color: #fff; font-weight: 900; }
       #brand::after {
-        content: "BY. RUZGAR PS4 HOST & STORE";
+        content: "BY. RUZGAR PS4 HOST & PKG STORE";
         display: block;
         margin-top: 4px;
         font-size: 11px;
         letter-spacing: 3px;
-        font-weight: 600;
+        font-weight: 700;
         color: #e5c07b;
-        opacity: 0.85;
+        opacity: 0.9;
       }
 
-      /* ---------- SEKME BUTONLARI (KIRMA / PKG STORE) ---------- */
+      /* SEKME BUTONLARI */
       .tabs {
-        position: relative;
-        z-index: 6;
+        position: sticky;
+        top: 0;
+        z-index: 40;
         display: flex;
         justify-content: center;
         gap: 10px;
-        padding: 12px 14px 4px;
-        max-width: 1120px;
-        margin: 0 auto;
+        padding: 12px 14px;
+        background: rgba(6, 6, 10, 0.78);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(229, 192, 123, 0.22);
         flex-wrap: wrap;
       }
 
       .tab-btn {
-        flex: 1 1 160px;
+        flex: 1 1 150px;
         max-width: 240px;
-        padding: 12px 16px;
+        padding: 12px 14px;
         border-radius: 12px;
-        border: 1px solid rgba(229,192,123,0.4);
-        background: rgba(10,10,14,0.82);
+        border: 1px solid rgba(229,192,123,0.45);
+        background: rgba(16, 16, 22, 0.92);
         color: #e5c07b;
         font-size: 15px;
         font-weight: 900;
@@ -90,18 +95,18 @@
       .tab-btn.active {
         background: linear-gradient(135deg, #6b0000, #c1121f);
         color: #fff;
-        box-shadow: 0 0 20px rgba(193,18,31,0.75);
         border-color: #fff;
+        box-shadow: 0 0 22px rgba(193, 18, 31, 0.85);
       }
 
+      /* GÖRÜNÜMLER */
       .view {
         display: none;
         position: relative;
         z-index: 5;
         max-width: 1120px;
         margin: 0 auto;
-        padding: 8px 14px 20px;
-        box-sizing: border-box;
+        padding: 14px 14px 20px;
       }
       .view.active {
         display: block;
@@ -113,87 +118,91 @@
       }
 
       .panel, .store-panel {
-        background: rgba(10, 10, 14, 0.82) !important;
-        border: 1px solid rgba(229, 192, 123, 0.28) !important;
-        border-radius: 18px !important;
-        padding: 18px !important;
-        box-shadow:
-          0 14px 40px rgba(0, 0, 0, 0.8),
-          0 0 24px rgba(193, 18, 31, 0.22) !important;
+        background: rgba(10, 10, 14, 0.84);
+        border: 1px solid rgba(229, 192, 123, 0.30);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 14px 40px rgba(0,0,0,0.85), 0 0 24px rgba(193, 18, 31, 0.25);
       }
 
       .lede {
-        color: #e5c07b !important;
-        text-align: center !important;
-        font-size: 13px !important;
-        font-weight: 700 !important;
-        letter-spacing: 1.8px !important;
-        text-transform: uppercase !important;
-        margin: 0 0 14px !important;
+        color: #e5c07b;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        margin: 0 0 14px;
       }
 
       .pick {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 10px !important;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
       .opt {
-        display: flex !important;
-        align-items: center !important;
-        gap: 12px !important;
-        background: rgba(255,255,255,0.055) !important;
-        border: 1px solid rgba(255,255,255,0.14) !important;
-        border-radius: 12px !important;
-        padding: 12px 14px !important;
-        color: #f5f5f7 !important;
-        font-size: 16px !important;
-        font-weight: 600 !important;
-        cursor: pointer !important;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 12px;
+        padding: 12px 14px;
+        color: #f5f5f7;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
       }
-      .opt input { width: 18px !important; height: 18px !important; accent-color: #c1121f !important; }
-      .opt-auto { border-style: dashed !important; }
+      .opt input {
+        width: 18px;
+        height: 18px;
+        accent-color: #c1121f;
+      }
+      .opt-auto {
+        border-style: dashed;
+      }
 
       .btn {
-        width: 100% !important;
-        padding: 14px !important;
-        margin-top: 4px !important;
-        border: 1px solid rgba(255,255,255,0.22) !important;
-        border-radius: 12px !important;
-        background: linear-gradient(135deg, #6b0000 0%, #c1121f 55%, #780000 100%) !important;
-        color: #fff !important;
-        font-size: 18px !important;
-        font-weight: 900 !important;
-        letter-spacing: 2.5px !important;
-        text-transform: uppercase !important;
-        box-shadow: 0 0 18px rgba(193,18,31,0.65) !important;
-        cursor: pointer !important;
+        width: 100%;
+        padding: 14px;
+        margin-top: 4px;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 12px;
+        background: linear-gradient(135deg, #6b0000 0%, #c1121f 55%, #780000 100%);
+        color: #fff;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        box-shadow: 0 0 18px rgba(193,18,31,0.7);
+        cursor: pointer;
       }
 
       .music-btn {
-        width: 100% !important;
-        padding: 11px !important;
-        margin-top: 4px !important;
-        border: 1px solid rgba(229,192,123,0.45) !important;
-        border-radius: 12px !important;
-        background: rgba(229,192,123,0.12) !important;
-        color: #e5c07b !important;
-        font-size: 14px !important;
-        font-weight: 800 !important;
-        letter-spacing: 1px !important;
-        cursor: pointer !important;
+        width: 100%;
+        padding: 11px;
+        margin-top: 4px;
+        border: 1px solid rgba(229,192,123,0.5);
+        border-radius: 12px;
+        background: rgba(229,192,123,0.14);
+        color: #e5c07b;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        cursor: pointer;
       }
 
       .count {
-        color: #e5c07b !important;
-        text-align: center !important;
-        font-size: 13px !important;
-        font-weight: 700 !important;
-        min-height: 18px !important;
-        margin: 6px 0 0 !important;
+        color: #e5c07b;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 18px;
+        margin: 6px 0 0;
       }
 
-      /* ---------- PKG STORE ALANI ---------- */
+      /* PKG STORE ALANI */
       .store-head {
         display: flex;
         justify-content: space-between;
@@ -214,10 +223,10 @@
 
       .store-note {
         font-size: 12px;
-        color: #d7d7de;
+        color: #e2e2ea;
         margin: 0 0 10px;
-        line-height: 1.4;
-        background: rgba(193,18,31,0.16);
+        line-height: 1.45;
+        background: rgba(193,18,31,0.18);
         border-left: 3px solid #c1121f;
         padding: 8px 10px;
         border-radius: 8px;
@@ -233,8 +242,8 @@
       .store-input {
         flex: 1 1 180px;
         min-width: 0;
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.09);
+        border: 1px solid rgba(255,255,255,0.22);
         border-radius: 10px;
         color: #fff;
         padding: 10px 12px;
@@ -245,7 +254,7 @@
 
       .mini-btn {
         background: linear-gradient(135deg, #780000, #c1121f);
-        border: 1px solid rgba(229,192,123,0.4);
+        border: 1px solid rgba(229,192,123,0.45);
         color: #fff;
         font-weight: 800;
         font-size: 13px;
@@ -257,18 +266,18 @@
 
       .game-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
         gap: 12px;
-        max-height: 64vh;
+        max-height: 68vh;
         overflow-y: auto;
         padding-right: 4px;
       }
 
       .game-card {
-        background: rgba(255,255,255,0.06);
-        border: 1px solid rgba(229,192,123,0.22);
+        background: rgba(255,255,255,0.065);
+        border: 1px solid rgba(229,192,123,0.24);
         border-radius: 14px;
-        padding: 10px;
+        padding: 11px;
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -281,12 +290,12 @@
       }
 
       .game-icon {
-        width: 56px;
-        height: 56px;
+        width: 58px;
+        height: 58px;
         border-radius: 10px;
         object-fit: cover;
         background: #181820;
-        border: 1px solid rgba(255,255,255,0.16);
+        border: 1px solid rgba(255,255,255,0.18);
         flex-shrink: 0;
       }
 
@@ -301,7 +310,18 @@
       .game-meta {
         font-size: 11px;
         color: #e5c07b;
-        opacity: 0.85;
+        opacity: 0.9;
+        margin-top: 2px;
+      }
+
+      .game-about {
+        font-size: 11px;
+        color: #cfcfd8;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
 
       .release-list {
@@ -313,19 +333,24 @@
 
       .game-dl {
         display: block;
-        text-align: center;
+        text-align: left;
         text-decoration: none;
         background: linear-gradient(135deg, #6b0000, #c1121f);
         color: #fff;
         font-weight: 800;
         font-size: 12.5px;
-        padding: 8px 10px;
+        padding: 9px 10px;
         border-radius: 10px;
-        border: 1px solid rgba(255,255,255,0.2);
-        letter-spacing: 0.5px;
+        border: 1px solid rgba(255,255,255,0.22);
         line-height: 1.3;
       }
-
+      .game-dl small {
+        display: block;
+        font-weight: 600;
+        opacity: 0.9;
+        font-size: 11px;
+        margin-top: 2px;
+      }
       .game-dl:active { transform: scale(0.98); }
 
       .store-status {
@@ -336,28 +361,28 @@
       }
 
       .byline {
-        position: relative !important;
-        z-index: 5 !important;
-        text-align: center !important;
-        margin: 6px 0 24px !important;
-        color: #e5c07b !important;
-        font-size: 14px !important;
-        font-weight: 800 !important;
-        letter-spacing: 2px !important;
-        text-shadow: 0 0 10px rgba(193,18,31,0.85) !important;
+        position: relative;
+        z-index: 5;
+        text-align: center;
+        margin: 8px 0 26px;
+        color: #e5c07b;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(193,18,31,0.85);
       }
     </style>
   </head>
   <body>
     <div id="brand"><b>By. Ruzgar</b></div>
 
-    <!-- İKİ ANA BUTON: KIRMA VE PKG STORE -->
+    <!-- SEKME BUTONLARI -->
     <div class="tabs">
       <button class="tab-btn active" type="button" data-tab="host">KIRMA (HOST)</button>
       <button class="tab-btn" type="button" data-tab="store">PKG STORE</button>
     </div>
 
-    <!-- 1. GÖRÜNÜM: KIRMA PANELİ -->
+    <!-- 1. SEKME: KIRMA -->
     <section class="view active" id="view-host">
       <div class="host-wrap">
         <main class="panel">
@@ -387,7 +412,7 @@
       </div>
     </section>
 
-    <!-- 2. GÖRÜNÜM: PKG STORE -->
+    <!-- 2. SEKME: PKG STORE -->
     <section class="view" id="view-store">
       <div class="store-panel">
         <div class="store-head">
@@ -396,13 +421,13 @@
         </div>
 
         <p class="store-note">
-          Oyunun altındaki <b>İNDİR (.PKG)</b> butonuna bas → PS4 arka planda indirir →
+          Oyunun altındaki <b>İNDİR</b> butonuna bas → PS4 indirir →
           <b>Bildirimler (Notifications) → İndirilenler</b> kısmından <b>Kur</b> de → oyun ana ekrana düşer.
-          Bazı PS1/PSP oyunları <b>.rar</b> arşivi şeklindedir; onları telefonda/PC'de açıp içindeki <b>.pkg</b> dosyasını kurmalısın.
+          <b>RAR</b> yazanlar arşivdir; içindeki <b>.pkg</b> dosyasını kurmalısın. MediaFire/VikingFile linkleri tarayıcıda açılıp indirme butonuna basılmasını isteyebilir.
         </p>
 
         <div class="store-controls">
-          <input id="searchInput" class="store-input" type="search" placeholder="Oyun ara (PES, GTA, God of War...)" />
+          <input id="searchInput" class="store-input" type="search" placeholder="Oyun ara (PES, GTA, God of War, Uncharted...)" />
           <button class="mini-btn" type="button" id="loadPhBtn">PHSTORE KATALOĞUNU ÇEK</button>
         </div>
 
@@ -415,10 +440,12 @@
 
     <audio id="bgMusic" src="ceza.mp3" loop preload="auto"></audio>
 
+    <!-- Kırma motoru: launch.js aynen korunuyor -->
     <script src="launch.js"></script>
+
     <script>
       (function () {
-        /* ---------- SEKMELER (KIRMA / PKG STORE) ---------- */
+        /* ---------- SEKMELER ---------- */
         var tabBtns = document.querySelectorAll(".tab-btn");
         var viewHost = document.getElementById("view-host");
         var viewStore = document.getElementById("view-store");
@@ -484,7 +511,7 @@
         }
         updateStatus();
 
-        /* ---------- PHSTORE KATALOĞU VE OYUN LİSTESİ ---------- */
+        /* ---------- PKG STORE / PHSTORE KATALOĞU ---------- */
         var grid = document.getElementById("gameGrid");
         var storeStatus = document.getElementById("storeStatus");
         var searchInput = document.getElementById("searchInput");
@@ -502,9 +529,10 @@
             '</svg>'
           );
 
-        // Öncelik: depodaki catalog.json -> yoksa PHStore ana katalog linki
+        // 1) Depodaki catalog.json, 2) PHStore ana katalog
         var CATALOG_URLS = [
           "catalog.json",
+          "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/refs/heads/main/catalog.json",
           "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/main/catalog.json"
         ];
 
@@ -525,29 +553,41 @@
 
           var out = [];
           rawList.forEach(function (g) {
-            if (!g || !g.releases || !g.releases.length) return;
+            if (!g) return;
+            var rels = Array.isArray(g.releases) ? g.releases : [];
+            if (!rels.length) return;
 
             var title = g.title || g.id || "Oyun";
-            var cover = (g.art && (g.art.cover || (g.art.coverFallbacks && g.art.coverFallbacks[0]))) || DEFAULT_ICON;
-            var genres = Array.isArray(g.genres) ? g.genres.slice(0, 2).join(" · ") : "";
-            var turkish = g.turkish ? "🇹🇷 Türkçe" : "";
+            var cover = DEFAULT_ICON;
+            if (g.art) {
+              if (g.art.cover) cover = g.art.cover;
+              else if (Array.isArray(g.art.coverFallbacks) && g.art.coverFallbacks[0]) {
+                cover = g.art.coverFallbacks[0];
+              }
+            }
 
-            var releases = g.releases.map(function (r) {
+            var genres = Array.isArray(g.genres) ? g.genres.slice(0, 3).join(" · ") : "";
+            var turkish = g.turkish ? "🇹🇷 Türkçe" : "";
+            var about = Array.isArray(g.about) ? g.about.join(" ") : (g.about || "");
+
+            var releases = [];
+            rels.forEach(function (r) {
+              if (!r) return;
               var url = r.url || r.browserUrl || "";
-              if (!url) return null;
+              if (!url) return;
               var size = formatBytes(r.sizeBytes);
-              var ver = r.version ? "v" + r.version : "";
-              var label = r.label || r.filename || "İNDİR";
               var fmt = (r.format || "pkg").toUpperCase();
-              var cat = r.category === "patch" ? "YAMA" : fmt;
-              return {
+              var cat = r.category === "patch" ? "YAMA" : (r.category === "game" ? "OYUN" : fmt);
+              var label = r.label || r.filename || "İndir";
+              releases.push({
                 url: url,
                 label: label,
+                filename: r.filename || "",
                 size: size,
-                version: ver,
-                category: cat
-              };
-            }).filter(Boolean);
+                category: cat,
+                format: fmt
+              });
+            });
 
             if (!releases.length) return;
 
@@ -555,6 +595,7 @@
               title: title,
               icon: cover,
               meta: [genres, turkish].filter(Boolean).join(" · "),
+              about: about,
               releases: releases
             });
           });
@@ -597,6 +638,13 @@
             top.appendChild(info);
             card.appendChild(top);
 
+            if (g.about) {
+              var ab = document.createElement("div");
+              ab.className = "game-about";
+              ab.textContent = g.about;
+              card.appendChild(ab);
+            }
+
             var relWrap = document.createElement("div");
             relWrap.className = "release-list";
 
@@ -606,13 +654,21 @@
               a.href = r.url;
               a.target = "_blank";
               a.rel = "noopener";
-              var parts = ["İNDİR", r.category];
-              if (r.size) parts.push("(" + r.size + ")");
-              a.textContent = parts.join(" · ");
-              if (g.releases.length > 1) {
-                a.textContent = (idx + 1) + ". " + a.textContent;
+
+              var topLine = (idx + 1) + ". İNDİR · " + r.category + (r.size ? " (" + r.size + ")" : "");
+              var subLine = r.label || r.filename || "";
+              a.innerHTML = "";
+
+              var t = document.createElement("span");
+              t.textContent = topLine;
+              a.appendChild(t);
+
+              if (subLine && subLine !== topLine) {
+                var s = document.createElement("small");
+                s.textContent = subLine;
+                a.appendChild(s);
               }
-              a.title = r.label || r.url;
+
               a.addEventListener("click", function () {
                 storeStatus.textContent =
                   "İndirme başlatıldı: " + g.title + " → Bildirimler / İndirilenler'den kur.";
@@ -634,13 +690,19 @@
         function fetchJson(url, cb) {
           if (window.fetch) {
             fetch(url)
-              .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+              .then(function (r) {
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                return r.json();
+              })
               .then(function (data) { cb(null, data); })
               .catch(function (err) {
-                // CORS proxy yedeği
+                // CORS yedeği
                 var proxied = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
                 fetch(proxied)
-                  .then(function (r2) { if (!r2.ok) throw new Error("Proxy HTTP " + r2.status); return r2.json(); })
+                  .then(function (r2) {
+                    if (!r2.ok) throw new Error("Proxy HTTP " + r2.status);
+                    return r2.json();
+                  })
                   .then(function (d2) { cb(null, d2); })
                   .catch(function (e2) { cb(e2 || err); });
               });
@@ -654,8 +716,9 @@
             storeStatus.textContent = "Katalog yüklenemedi. Depoya catalog.json ekleyip tekrar dene.";
             return;
           }
-          var url = CATALOG_URLS[index] + (index === 0 ? "?v=" + Date.now() : "");
-          storeStatus.textContent = "Katalog çekiliyor: " + (index === 0 ? "depodaki catalog.json" : "PHStore") + "...";
+          var url = CATALOG_URLS[index];
+          if (index === 0) url += "?v=" + Date.now();
+          storeStatus.textContent = "Katalog çekiliyor (" + (index === 0 ? "depodaki catalog.json" : "PHStore") + ")...";
           fetchJson(url, function (err, data) {
             if (!err && data) {
               var arr = normalizePhGames(data);
@@ -683,7 +746,6 @@
 
         if (loadPhBtn) {
           loadPhBtn.addEventListener("click", function () {
-            // Sadece uzak PHStore kataloğunu zorla çek
             storeStatus.textContent = "PHStore kataloğu çekiliyor...";
             fetchJson(CATALOG_URLS[1], function (err, data) {
               if (err) {
