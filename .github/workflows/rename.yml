@@ -1,0 +1,36 @@
+name: Rename GoldHEN Credit
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch SiSTR0 to Ruzgar
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          old = b"SiSTR0"
+          new = b"Ruzgar"
+          changed = 0
+          for p in Path(".").rglob("*.bin"):
+              data = p.read_bytes()
+              if old in data:
+                  cnt = data.count(old)
+                  p.write_bytes(data.replace(old, new))
+                  print(f"{p}: {cnt} yerde degistirildi")
+                  changed += cnt
+          if changed == 0:
+              print("SiSTR0 bulunamadi (dosya sikistirilmis olabilir)")
+          EOF
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "GoldHEN: SiSTR0 -> Ruzgar"
+          git push
