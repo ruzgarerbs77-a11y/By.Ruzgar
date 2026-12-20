@@ -6,7 +6,6 @@
     <title>By. Ruzgar | PS4 Host</title>
     <link rel="stylesheet" href="style.css" />
     <style>
-      /* ---------- KOYU ATATÜRK TEMALI ARKA PLAN ---------- */
       html, body {
         min-height: 100% !important;
         margin: 0 !important;
@@ -25,20 +24,16 @@
         overflow-x: hidden !important;
       }
 
-      /* Üstte ince kırmızı-altın çizgi */
       body::before {
         content: "";
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
+        top: 0; left: 0; right: 0;
         height: 3px;
         background: linear-gradient(90deg, #780000, #c1121f, #e5c07b, #c1121f, #780000);
         z-index: 10;
         pointer-events: none;
       }
 
-      /* ---------- ÜST BAŞLIK ---------- */
       #brand {
         position: relative !important;
         z-index: 5 !important;
@@ -48,18 +43,10 @@
         font-weight: 900 !important;
         letter-spacing: 3px !important;
         text-transform: uppercase !important;
-        color: #ffffff !important;
-        text-shadow:
-          0 0 10px rgba(193, 18, 31, 0.9),
-          0 0 24px rgba(229, 192, 123, 0.45),
-          0 2px 4px rgba(0, 0, 0, 0.95) !important;
+        color: #fff !important;
+        text-shadow: 0 0 10px rgba(193,18,31,0.9), 0 0 24px rgba(229,192,123,0.45), 0 2px 4px #000 !important;
       }
-
-      #brand b {
-        color: #ffffff !important;
-        font-weight: 900 !important;
-      }
-
+      #brand b { color: #fff !important; font-weight: 900 !important; }
       #brand::after {
         content: "PS4 EXPLOIT HOST";
         display: block;
@@ -69,10 +56,8 @@
         font-weight: 600;
         color: #e5c07b;
         opacity: 0.85;
-        text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
       }
 
-      /* ---------- ORTA ALAN ---------- */
       .shell {
         position: relative !important;
         z-index: 5 !important;
@@ -83,13 +68,11 @@
       }
 
       .panel {
-        background: rgba(10, 10, 14, 0.76) !important;
-        border: 1px solid rgba(229, 192, 123, 0.28) !important;
+        background: rgba(10,10,14,0.76) !important;
+        border: 1px solid rgba(229,192,123,0.28) !important;
         border-radius: 18px !important;
         padding: 20px 18px !important;
-        box-shadow:
-          0 14px 40px rgba(0, 0, 0, 0.8),
-          0 0 24px rgba(193, 18, 31, 0.22) !important;
+        box-shadow: 0 14px 40px rgba(0,0,0,0.8), 0 0 24px rgba(193,18,31,0.22) !important;
       }
 
       .lede {
@@ -100,7 +83,6 @@
         letter-spacing: 1.8px !important;
         text-transform: uppercase !important;
         margin: 0 0 16px !important;
-        opacity: 0.95 !important;
       }
 
       .pick {
@@ -113,68 +95,57 @@
         display: flex !important;
         align-items: center !important;
         gap: 12px !important;
-        background: rgba(255, 255, 255, 0.055) !important;
-        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        background: rgba(255,255,255,0.055) !important;
+        border: 1px solid rgba(255,255,255,0.14) !important;
         border-radius: 12px !important;
         padding: 13px 15px !important;
         color: #f5f5f7 !important;
         font-size: 16px !important;
         font-weight: 600 !important;
         cursor: pointer !important;
-        transition: border-color 0.2s, background 0.2s !important;
       }
-
-      .opt:active,
-      .opt:hover {
-        border-color: rgba(229, 192, 123, 0.55) !important;
-        background: rgba(193, 18, 31, 0.16) !important;
-      }
-
-      .opt input {
-        width: 18px !important;
-        height: 18px !important;
-        accent-color: #c1121f !important;
-      }
-
-      .opt-auto {
-        border-style: dashed !important;
-      }
+      .opt input { width: 18px !important; height: 18px !important; accent-color: #c1121f !important; }
+      .opt-auto { border-style: dashed !important; }
 
       .btn {
         width: 100% !important;
         padding: 15px !important;
         margin-top: 6px !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        border: 1px solid rgba(255,255,255,0.22) !important;
         border-radius: 12px !important;
         background: linear-gradient(135deg, #6b0000 0%, #c1121f 55%, #780000 100%) !important;
-        color: #ffffff !important;
+        color: #fff !important;
         font-size: 18px !important;
         font-weight: 900 !important;
         letter-spacing: 2.5px !important;
         text-transform: uppercase !important;
-        box-shadow:
-          0 0 18px rgba(193, 18, 31, 0.65),
-          inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        box-shadow: 0 0 18px rgba(193,18,31,0.65) !important;
         cursor: pointer !important;
-        transition: transform 0.12s ease, box-shadow 0.2s !important;
       }
 
-      .btn:active {
-        transform: scale(0.985) !important;
-        box-shadow: 0 0 26px rgba(229, 192, 123, 0.75) !important;
+      .music-btn {
+        width: 100% !important;
+        padding: 11px !important;
+        margin-top: 4px !important;
+        border: 1px solid rgba(229,192,123,0.45) !important;
+        border-radius: 12px !important;
+        background: rgba(229,192,123,0.12) !important;
+        color: #e5c07b !important;
+        font-size: 14px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1px !important;
+        cursor: pointer !important;
       }
 
       .count {
         color: #e5c07b !important;
         text-align: center !important;
-        font-size: 14px !important;
+        font-size: 13px !important;
         font-weight: 700 !important;
         min-height: 18px !important;
         margin: 8px 0 0 !important;
-        text-shadow: 0 0 8px rgba(0, 0, 0, 0.9) !important;
       }
 
-      /* ---------- ALT İMZA ---------- */
       .byline {
         position: relative !important;
         z-index: 5 !important;
@@ -184,8 +155,7 @@
         font-size: 14px !important;
         font-weight: 800 !important;
         letter-spacing: 2px !important;
-        text-shadow: 0 0 10px rgba(193, 18, 31, 0.85), 0 2px 4px #000 !important;
-        opacity: 0.9 !important;
+        text-shadow: 0 0 10px rgba(193,18,31,0.85) !important;
       }
     </style>
   </head>
@@ -205,13 +175,14 @@
             <input type="radio" name="payload" value="goldhen" checked />
             <span>GoldHEN</span>
           </label>
-
           <label class="opt opt-auto">
             <input type="checkbox" id="auto" checked />
             <span>autostart</span>
           </label>
 
           <button class="btn" type="submit">start</button>
+          <button class="music-btn" type="button" id="musicToggle">MÜZİK: AÇ / KAPAT</button>
+          <p class="count" id="musicStatus">Müzik bekleniyor...</p>
           <p class="count" id="count"></p>
           <p class="count" id="cache" aria-live="polite"></p>
         </form>
@@ -220,27 +191,59 @@
 
     <p class="byline">By. Ruzgar</p>
 
-    <!-- Arka plan müziği: otomatik başlar, bitince tekrar eder -->
-    <audio id="bgMusic" src="ceza.mp3" loop autoplay preload="auto"></audio>
+    <audio id="bgMusic" src="ceza.mp3" loop preload="auto"></audio>
 
     <script src="launch.js"></script>
     <script>
       (function () {
         var audio = document.getElementById("bgMusic");
-        if (!audio) return;
+        var btn = document.getElementById("musicToggle");
+        var status = document.getElementById("musicStatus");
 
-        function startMusic() {
-          audio.volume = 0.65;
-          var p = audio.play();
-          if (p && typeof p.catch === "function") {
-            p.catch(function () {});
+        function updateStatus() {
+          if (!audio) return;
+          if (audio.paused) {
+            status.textContent = "Müzik: Kapalı (Açmak için dokun)";
+          } else {
+            status.textContent = "Müzik: Çalıyor 🎵";
           }
         }
 
-        startMusic();
+        function playMusic() {
+          if (!audio) return;
+          audio.volume = 0.7;
+          var p = audio.play();
+          if (p && p.catch) {
+            p.catch(function () {
+              status.textContent = "Tarayıcı sesi engelledi, butona dokun";
+            });
+          }
+          setTimeout(updateStatus, 300);
+        }
+
+        function toggleMusic() {
+          if (!audio) return;
+          if (audio.paused) playMusic();
+          else { audio.pause(); updateStatus(); }
+        }
+
+        if (btn) btn.addEventListener("click", toggleMusic);
+
+        // Herhangi bir dokunuş / start tıklaması sesi açar
         ["touchstart", "click", "keydown"].forEach(function (evt) {
-          document.addEventListener(evt, startMusic, { passive: true });
+          document.addEventListener(evt, playMusic, { passive: true });
         });
+
+        // Audio hata verirse ekrana yaz
+        if (audio) {
+          audio.addEventListener("error", function () {
+            status.textContent = "ceza.mp3 yüklenemedi (dosya/format hatası)";
+          });
+          audio.addEventListener("playing", updateStatus);
+          audio.addEventListener("pause", updateStatus);
+        }
+
+        updateStatus();
       })();
     </script>
   </body>
