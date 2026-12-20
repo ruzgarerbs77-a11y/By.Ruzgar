@@ -1,19 +1,175 @@
 <!doctype html>
-<html class="landing" lang="en" manifest="cache.appcache">
+<html class="landing" lang="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>afterglow</title>
+    <title>By. Ruzgar | PS4 Host</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      /* RGB Animasyonlu Arka Plan */
+      html, body {
+        min-height: 100%;
+        margin: 0;
+        background: linear-gradient(-45deg, #ff006e, #8338ec, #3a86ff, #00f5d4, #ffbe0b);
+        background-size: 400% 400%;
+        animation: rgbBG 12s ease infinite;
+        color: #fff;
+        font-family: system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+
+      @keyframes rgbBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Arka planda süzülen ışık efektleri */
+      body::before, body::after {
+        content: "";
+        position: fixed;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.55;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      body::before {
+        background: #00f5d4;
+        top: -60px;
+        left: -60px;
+        animation: floatGlow1 7s ease-in-out infinite alternate;
+      }
+
+      body::after {
+        background: #ff006e;
+        bottom: -60px;
+        right: -60px;
+        animation: floatGlow2 9s ease-in-out infinite alternate;
+      }
+
+      @keyframes floatGlow1 {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(80px, 60px) scale(1.3); }
+      }
+
+      @keyframes floatGlow2 {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(-80px, -60px) scale(1.25); }
+      }
+
+      /* Üst Başlık: By. Ruzgar */
+      #brand {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 18px 10px 8px;
+        font-size: 26px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #00f5d4, #ff006e, #ffbe0b, #3a86ff, #00f5d4);
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: textRGB 6s linear infinite;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.45));
+      }
+
+      @keyframes textRGB {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 300% 50%; }
+      }
+
+      .shell {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Kedi / Kendi Fotoğrafın */
+      .meme {
+        display: block;
+        margin: 10px auto 18px;
+        max-width: 210px;
+        border-radius: 22px;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        box-shadow: 0 0 20px #00f5d4, 0 0 40px #ff006e;
+        animation: floatPic 3.5s ease-in-out infinite;
+        object-fit: cover;
+      }
+
+      @keyframes floatPic {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+
+      /* Seçim Paneli */
+      .panel {
+        background: rgba(10, 12, 24, 0.68);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .lede {
+        color: #ffffff;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .opt {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        color: #fff;
+      }
+
+      .btn {
+        background: linear-gradient(90deg, #00f5d4, #3a86ff, #ff006e);
+        background-size: 200% 100%;
+        color: #fff;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 0 18px rgba(0, 245, 212, 0.6);
+        animation: btnRGB 4s ease infinite;
+      }
+
+      @keyframes btnRGB {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      .count {
+        color: #00f5d4;
+        text-align: center;
+      }
+
+      /* Alt İmza */
+      .byline {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-top: 18px;
+        color: #fff;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-shadow: 0 0 10px #ff006e, 0 0 20px #00f5d4;
+      }
+    </style>
   </head>
   <body>
-    <!-- Every run starts from here. The referrer guard in jb.js arms the chain
-         only when it was reached from this page, so that a browser restoring
-         its last session cannot re-run it unattended. -->
-    <div id="brand"><b>afterglow</b></div>
+    <div id="brand"><b>By. Ruzgar</b></div>
 
     <div class="shell">
-      <img class="meme" src="meme.png" alt="" />
+      <!-- Kendi fotoğrafını koymak için depodaki meme.png dosyasını değiştir -->
+      <img class="meme" src="meme.png" alt="By. Ruzgar" />
 
       <main class="panel">
         <p class="lede">PS4 firmware 12.00 &ndash; 14.02</p>
@@ -40,7 +196,7 @@
       </main>
     </div>
 
-    <p class="byline">by well0nez/m0zz</p>
+    <p class="byline">By. Ruzgar</p>
     <script src="launch.js"></script>
   </body>
 </html>
